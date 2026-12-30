@@ -1,8 +1,8 @@
 # Fish Lector
 
-App de barra de menú para macOS que lee en voz alta, con [Fish Audio](https://fish.audio), el texto que seleccionas en OpenBot.
+App de barra de menú para macOS que lee en voz alta, con [Fish Audio](https://fish.audio), el texto que seleccionas en OpenBot o en Hermes.
 
-- Selecciona texto en OpenBot y pulsa el altavoz que aparece junto al cursor.
+- Selecciona texto en OpenBot o en Hermes y pulsa el altavoz que aparece junto al cursor.
 - Para otro texto, cópialo y elige **Leer texto copiado** en el menú del altavoz de la barra superior.
 
 ## Requisitos
@@ -29,6 +29,10 @@ El texto que se lee se envía a Fish Audio.
 ```
 
 Al reinstalar, macOS puede volver a pedir el permiso de Accesibilidad.
+
+## Agregar otra app
+
+Suma su identificador a `targetApps` en `main.swift` y vuelve a instalar.
 
 ## Cambiar la voz
 

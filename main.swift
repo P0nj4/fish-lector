@@ -1,7 +1,8 @@
 import AppKit
 import ApplicationServices
 import ServiceManagement
-let targetApp = "app.openbot.desktop"
+// Apps where the speaker button appears after a text selection.
+let targetApps: Set<String> = ["app.openbot.desktop", "com.nousresearch.hermes"]
 
 final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var status: NSStatusItem!
@@ -41,7 +42,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func mouse(_ e: NSEvent) {
-        guard let f = NSWorkspace.shared.frontmostApplication, f.bundleIdentifier == targetApp else {
+        guard let f = NSWorkspace.shared.frontmostApplication, let id = f.bundleIdentifier, targetApps.contains(id) else {
             if job == nil { panel.orderOut(nil) }
             return
         }
