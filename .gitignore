@@ -1,0 +1,9 @@
+build/
+tools/
+.DS_Store
+.env*
+.secrets*
+*.pem
+*.key
+*.mp3
+__pycache__/
